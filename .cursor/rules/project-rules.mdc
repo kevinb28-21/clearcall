@@ -1,0 +1,35 @@
+---
+description: ClearCall project conventions for AI agents
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# ClearCall Project Rules
+
+## Product context
+
+ClearCall is a decision journal for founders: log decisions (ICE, pros/cons, reversibility, freeform), schedule outcome reviews, record GREAT/OK/REGRET/TOO_EARLY outcomes. MVP scope in `docs/MVP_SCOPE.md`.
+
+## Stack
+
+- Next.js 16 App Router — consult `node_modules/next/dist/docs/` before API changes
+- Prisma 6, SQLite dev / Postgres prod
+- NextAuth v5 credentials (JWT)
+- Server actions in `lib/actions.ts` — no decision REST API
+
+## Code rules
+
+1. Read files before editing; match existing patterns in neighboring code
+2. Scope all decision queries/mutations with `session.user.id` from `auth()`
+3. Validate with Zod schemas in `lib/validations.ts` at server boundaries
+4. Use `track()` for product events (`lib/analytics.ts`)
+5. Brand: emerald `#059669` + slate; Geist fonts
+6. Do not implement or document as done: Stripe, email, team sharing — see `MISSING_ITEMS.md`
+7. Prefer minimal diffs; no new files unless necessary
+8. Run `npm test` and `npm run build` after substantive changes
+9. Never commit secrets or `.env`
+
+## Docs
+
+Product/tech docs live in `docs/`. Update relevant doc when changing routes, schema, or actions.

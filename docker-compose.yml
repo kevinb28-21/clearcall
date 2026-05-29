@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: clearcall
+      POSTGRES_PASSWORD: clearcall
+      POSTGRES_DB: clearcall
+    ports:
+      - "5432:5432"
+    volumes:
+      - clearcall_pg:/var/lib/postgresql/data
+
+volumes:
+  clearcall_pg:
