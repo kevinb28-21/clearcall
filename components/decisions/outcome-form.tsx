@@ -22,10 +22,10 @@ export function OutcomeForm({ decisionId }: { decisionId: string }) {
   return (
     <form
       action={handleSubmit}
-      className="space-y-4 rounded-xl border border-amber-200 bg-amber-50 p-6"
+      className="space-y-4 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6"
     >
-      <h2 className="text-lg font-semibold text-slate-900">Record outcome</h2>
-      <p className="text-sm text-slate-600">Close the loop. What happened after you made this call?</p>
+      <h2 className="font-display text-lg font-semibold text-amber-100">Record outcome</h2>
+      <p className="text-sm text-stone-400">Close the loop. What happened after you made this call?</p>
       <div className="space-y-2">
         <Label htmlFor="outcomeRating">How did it go?</Label>
         <Select id="outcomeRating" name="outcomeRating" required defaultValue="OK">
@@ -44,7 +44,7 @@ export function OutcomeForm({ decisionId }: { decisionId: string }) {
           required
         />
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-rose-300">{error}</p>}
       <Button type="submit" disabled={pending}>
         {pending ? "Saving..." : "Save outcome"}
       </Button>

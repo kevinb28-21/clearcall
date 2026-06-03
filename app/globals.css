@@ -1,25 +1,196 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --brand: #059669;
-  --brand-dark: #047857;
+  --void: #090a0c;
+  --void-elevated: #111318;
+  --cortex: #16181d;
+  --surface: rgba(20, 22, 26, 0.78);
+  --surface-strong: rgba(26, 28, 34, 0.92);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(184, 160, 112, 0.28);
+  --foreground: #ebeae6;
+  --muted: #8a8f98;
+  --synapse: #9aa3ad;
+  --dendrite: #6b7280;
+  --axon: #7a8f94;
+  --impulse: #d4c4a0;
+  --accent: #b8a070;
+  --accent-dim: #8f7d52;
+  --accent-glow: rgba(184, 160, 112, 0.22);
+  --signal-glow: rgba(122, 143, 148, 0.15);
+  --danger: #e07a7a;
+  --success: #7d9a87;
+  --warning: #c9a962;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--void);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background: var(--void);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: inherit;
+.font-display {
+  font-family: var(--font-display), "Iowan Old Style", Georgia, serif;
+}
+
+.font-mono-data {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgba(184, 160, 112, 0.35);
+  color: #fff;
+}
+
+.bg-neural {
+  position: relative;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% -12%, rgba(255, 255, 255, 0.04), transparent 55%),
+    radial-gradient(ellipse 45% 40% at 100% 45%, rgba(122, 143, 148, 0.06), transparent 50%),
+    radial-gradient(ellipse 40% 35% at 0% 75%, rgba(184, 160, 112, 0.05), transparent 45%),
+    var(--void);
+}
+
+.bg-neural::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 55% 45% at 50% 50%, transparent 0%, var(--void) 88%);
+  z-index: 1;
+}
+
+.glass-panel {
+  background: linear-gradient(150deg, rgba(28, 30, 36, 0.72), rgba(14, 15, 18, 0.82));
+  border: 1px solid var(--border);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+    0 24px 48px -24px rgba(0, 0, 0, 0.55);
+}
+
+.glass-panel-strong {
+  background: linear-gradient(155deg, rgba(32, 34, 40, 0.88), rgba(12, 13, 16, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(32px) saturate(1.25);
+  -webkit-backdrop-filter: blur(32px) saturate(1.25);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 0 80px -35px var(--accent-glow),
+    0 32px 64px -32px rgba(0, 0, 0, 0.65);
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px var(--border-glow),
+    0 0 40px -15px var(--accent-glow);
+}
+
+.text-gradient {
+  background: linear-gradient(125deg, #f5f4f0 0%, #d4c4a0 45%, #9aa3ad 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-warm {
+  background: linear-gradient(90deg, #ebeae6, #d4c4a0, #9aa3ad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-data {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-command {
+  position: relative;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% -12%, rgba(255, 255, 255, 0.04), transparent 55%),
+    radial-gradient(ellipse 45% 40% at 100% 45%, rgba(122, 143, 148, 0.06), transparent 50%),
+    radial-gradient(ellipse 40% 35% at 0% 75%, rgba(184, 160, 112, 0.05), transparent 45%),
+    var(--void);
+}
+
+@keyframes synapse-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes neural-drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(2%, -1%) rotate(1deg);
+  }
+  66% {
+    transform: translate(-1%, 2%) rotate(-1deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.animate-synapse-pulse {
+  animation: synapse-pulse 3.5s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+.animate-neural-drift {
+  animation: neural-drift 20s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-synapse-pulse,
+  .animate-float,
+  .animate-neural-drift {
+    animation: none;
+  }
 }

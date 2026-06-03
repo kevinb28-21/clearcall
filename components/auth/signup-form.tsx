@@ -5,7 +5,6 @@ import Link from "next/link";
 import { registerUser } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function SignupForm() {
   const [error, setError] = useState<string | null>(null);
@@ -22,36 +21,33 @@ export function SignupForm() {
   }
 
   return (
-    <Card className="w-full">
-      <CardHeader>
-        <CardTitle>Create your ClearCall account</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <form action={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
-            <Input id="name" name="name" required />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input id="email" name="email" type="email" required />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input id="password" name="password" type="password" minLength={8} required />
-          </div>
-          {error && <p className="text-sm text-red-600">{error}</p>}
-          <Button type="submit" className="w-full" disabled={pending}>
-            {pending ? "Creating..." : "Create account"}
-          </Button>
-        </form>
-        <p className="mt-4 text-center text-sm text-slate-600">
-          Already have an account?{" "}
-          <Link href="/login" className="text-emerald-700 hover:underline">
-            Log in
-          </Link>
-        </p>
-      </CardContent>
-    </Card>
+    <>
+      <form action={handleSubmit} className="space-y-5">
+        <div className="space-y-2">
+          <Label htmlFor="name">Name</Label>
+          <Input id="name" name="name" placeholder="How you appear in reviews" required />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="email">Operator email</Label>
+          <Input id="email" name="email" type="email" placeholder="you@company.com" required />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="password">Access key</Label>
+          <Input id="password" name="password" type="password" minLength={8} placeholder="Min. 8 characters" required />
+        </div>
+        {error && (
+          <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300">{error}</p>
+        )}
+        <Button type="submit" className="w-full" size="lg" disabled={pending}>
+          {pending ? "Creating account..." : "Create account"}
+        </Button>
+      </form>
+      <p className="mt-6 text-center text-sm text-stone-500">
+        Already have an account?{" "}
+        <Link href="/login" className="font-medium text-amber-200/90 hover:text-amber-100">
+          Sign in
+        </Link>
+      </p>
+    </>
   );
 }

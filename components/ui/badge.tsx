@@ -2,11 +2,11 @@ import { cn } from "@/lib/utils";
 import type { DecisionStatus } from "@prisma/client";
 
 const styles: Record<DecisionStatus, string> = {
-  DRAFT: "bg-slate-100 text-slate-700",
-  ACTIVE: "bg-blue-100 text-blue-800",
-  REVIEW_DUE: "bg-amber-100 text-amber-900",
-  COMPLETED: "bg-emerald-100 text-emerald-800",
-  ARCHIVED: "bg-slate-100 text-slate-500",
+  DRAFT: "bg-stone-800/60 text-stone-400 ring-stone-600/40",
+  ACTIVE: "bg-amber-900/25 text-amber-100/90 ring-amber-700/35",
+  REVIEW_DUE: "bg-amber-950/40 text-amber-200/90 ring-amber-600/30",
+  COMPLETED: "bg-stone-700/30 text-stone-300 ring-stone-500/35",
+  ARCHIVED: "bg-stone-900/80 text-stone-500 ring-stone-700/30",
 };
 
 export function Badge({
@@ -21,8 +21,8 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
-        status ? styles[status] : "bg-slate-100 text-slate-700",
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ring-1 ring-inset",
+        status ? styles[status] : "bg-stone-800/50 text-stone-300 ring-stone-600/35",
         className,
       )}
     >

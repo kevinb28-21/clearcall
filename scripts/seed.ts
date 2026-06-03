@@ -10,12 +10,19 @@ async function main() {
 
   const user = await prisma.user.upsert({
     where: { email },
-    update: {},
+    update: {
+      onboardingDone: true,
+      jobTitle: "CEO",
+      defaultReviewDays: 14,
+    },
     create: {
       email,
       name: "Demo Founder",
       passwordHash,
       plan: "free",
+      onboardingDone: true,
+      jobTitle: "CEO",
+      defaultReviewDays: 14,
     },
   });
 

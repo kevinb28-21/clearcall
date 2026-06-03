@@ -35,10 +35,10 @@ Users must self-serve via dashboard “Needs your review” card.
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **10 active decision free cap** | ❌ Not enforced | Advertised on homepage/pricing |
+| **10 active decision free cap** | ✅ Enforced | `createDecisionAction` blocks free users at 10 active decisions |
 | **Custom review schedules (Pro)** | ⚠️ Partial | `reviewInDays` available to all users |
 | **Export + analytics (Pro)** | ❌ | Listed on pricing only |
-| **Decision search** | ❌ | Listed on Free tier marketing; list only |
+| **Decision search** | ✅ | Server-side search on `/decisions` (title, context, tags) |
 | **Team sharing** | ❌ V2 | Explicitly marked V2 on pricing |
 
 ---
@@ -49,7 +49,7 @@ Users must self-serve via dashboard “Needs your review” card.
 |------|--------|-------|
 | **PostgreSQL production** | ❌ | `schema.prisma` uses `provider = "sqlite"` |
 | **Prisma migrations** | ⚠️ | No `prisma/migrations/`; use `db push` in dev |
-| **CI pipeline** | ❌ | No GitHub Actions in repo |
+| **CI pipeline** | ✅ | `.github/workflows/ci.yml` runs typecheck, test, lint, build |
 | **Sentry / error tracking** | ❌ | |
 | **Production analytics** | ❌ | `track()` logs to console in dev only |
 
@@ -62,7 +62,7 @@ Users must self-serve via dashboard “Needs your review” card.
 | OAuth (Google/GitHub) | ❌ |
 | Email verification | ❌ |
 | Password reset | ❌ |
-| Rate limiting on auth | ❌ |
+| Rate limiting on auth | ⚠️ Basic | In-memory limiter on login/signup; use Redis store before horizontal scale |
 
 ---
 

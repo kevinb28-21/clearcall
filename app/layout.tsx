@@ -1,30 +1,36 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { AppHeader } from "@/components/layout/app-header";
+import { Fraunces, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fraunces = Fraunces({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const dmSans = DM_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "ClearCall — Decision journal for founders",
+  title: "ClearCall — Decision intelligence for operators",
   description:
-    "Capture high-stakes decisions, apply proven frameworks, and review outcomes so you learn from every call.",
+    "Executive decision layer: log high-stakes calls, score options, schedule outcome reviews, compound judgment.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <AppHeader />
-        <main>{children}</main>
+    <html lang="en" className="dark">
+      <body className={`${fraunces.variable} ${dmSans.variable} ${plexMono.variable} antialiased`}>
+        {children}
       </body>
     </html>
   );
