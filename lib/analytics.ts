@@ -3,6 +3,7 @@ type AnalyticsEvent =
   | "decision_created"
   | "decision_reviewed"
   | "outcome_recorded"
+  | "decision_researched"
   | "dashboard_viewed"
   | "pricing_viewed";
 

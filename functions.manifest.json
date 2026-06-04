@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "platform": "Company Brain",
+  "description": "Operator intelligence platform — skills, research, learning, and Decisions in one shell.",
+  "functions": [
+    {
+      "id": "skills-agent",
+      "name": "Skills agent",
+      "description": "Apply versioned skills to operational cases; extract and correct from resolved threads.",
+      "entry_url": "/brain/skills",
+      "status": "beta"
+    },
+    {
+      "id": "research",
+      "name": "Research",
+      "description": "Deep research and synthesis to pressure-test decisions before you commit.",
+      "entry_url": "/brain",
+      "status": "beta"
+    },
+    {
+      "id": "learning",
+      "name": "Learning",
+      "description": "Outcome evidence and diff log — judgment compounds from what actually happened.",
+      "entry_url": "/brain/cases",
+      "status": "beta"
+    },
+    {
+      "id": "decisions",
+      "name": "Decisions",
+      "description": "Executive decision journal (ClearCall): log calls, schedule reviews, record outcomes.",
+      "entry_url": "/dashboard",
+      "status": "live"
+    }
+  ]
+}

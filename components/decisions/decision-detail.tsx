@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { deriveStatus, rankIceOptions, statusLabel } from "@/lib/decisions";
 import type { DecisionWithOptions } from "@/lib/decisions";
 import { parseDecisionMetadata } from "@/lib/metadata";
+import { BrainResearch } from "@/components/decisions/brain-research";
 
 export function DecisionDetail({ decision }: { decision: DecisionWithOptions }) {
   const status = deriveStatus(decision);
@@ -126,6 +127,8 @@ export function DecisionDetail({ decision }: { decision: DecisionWithOptions }) 
           </CardContent>
         </Card>
       )}
+
+      {!decision.outcomeRecordedAt && <BrainResearch decisionId={decision.id} />}
 
       {decision.outcomeRecordedAt ? (
         <Card className="border-emerald-500/20">

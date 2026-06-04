@@ -77,7 +77,12 @@ export function AppTopBar() {
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-800/60 ring-1 ring-stone-600/45">
             <Brain className="h-4 w-4 text-amber-200/90" />
           </span>
-          <span className="font-display text-lg font-bold tracking-tight text-white">{brand.name}</span>
+          <span className="font-display text-lg font-bold tracking-tight text-white">
+            {brand.name}
+            <span className="ml-2 hidden font-mono-data text-xs font-normal text-stone-500 sm:inline">
+              · {brand.platform}
+            </span>
+          </span>
         </Link>
       </div>
     </header>

@@ -1,6 +1,13 @@
 # ClearCall
 
-**Decision journal for founders and operators.** Log high-stakes decisions with ICE scoring, pros/cons, or freeform notes; schedule outcome reviews; record what actually happened so judgment compounds instead of mistakes repeating.
+**The Decisions function of the Company Brain** — a decision journal for founders and operators. Log high-stakes decisions with ICE scoring, pros/cons, or freeform notes; schedule outcome reviews; record what actually happened so judgment compounds instead of mistakes repeating.
+
+ClearCall runs fully standalone, but when connected to the Company Brain it gains two cross-brain capabilities:
+
+- **Research a decision** — pulls web research + synthesis from the Brain's research layer to pressure-test a call before you commit.
+- **Outcomes feed learning** — recorded outcomes post to the Brain's learning evidence log, so the platform compounds across functions.
+
+Both are **opt-in and graceful**: set `BRAIN_API_BASE` to enable them; leave it unset and ClearCall behaves exactly as before. See [`docs/MARKET_RESEARCH_AND_INTEGRATION.md`](docs/MARKET_RESEARCH_AND_INTEGRATION.md) for architecture and market rationale.
 
 ---
 

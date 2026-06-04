@@ -6,27 +6,33 @@ import { track } from "@/lib/analytics";
 
 const tiers = [
   {
-    name: "Operator",
+    name: "Platform · Operator",
     price: "$0",
-    description: "Prove decision hygiene before you scale the team.",
-    features: ["10 active decisions", "ICE + pros/cons frameworks", "14-day outcome reviews", "Command dashboard"],
-    cta: "Initialize free",
+    description: "Second brain shell + Decisions function for solo founders proving the loop.",
+    features: [
+      "Decisions journal (ClearCall)",
+      "Research-this-decision when Brain API is on",
+      "Outcomes → learning evidence",
+      "10 active decisions",
+      "ICE + pros/cons frameworks",
+    ],
+    cta: "Start free",
     href: "/signup",
     highlighted: false,
   },
   {
-    name: "Command Pro",
+    name: "Platform · Pro",
     price: "$19",
     period: "/mo",
-    description: "For leaders running weekly high-stakes calls.",
+    description: "Full Decisions volume plus platform features as they ship.",
     features: [
       "Unlimited decisions",
       "Custom review schedules",
-      "Export + analytics (V2)",
-      "Team sharing (V2)",
+      "Skills agent + connectors (with Brain)",
+      "Export + team (roadmap)",
       "Priority support",
     ],
-    cta: "Start Pro trial",
+    cta: "Upgrade to Pro",
     href: "/signup?plan=pro",
     highlighted: true,
   },
@@ -37,12 +43,12 @@ export default function PricingPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-20">
       <div className="mb-14 text-center">
-        <p className="font-mono-data text-xs uppercase tracking-[0.25em] text-stone-500">Plans</p>
+        <p className="font-mono-data text-xs uppercase tracking-[0.25em] text-stone-500">Platform pricing</p>
         <h1 className="font-display mt-4 text-4xl font-bold text-white md:text-5xl">
-          Cognition that earns its seat
+          One brain. Decisions included.
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-lg text-stone-400">
-          Start free. Upgrade when decision volume outgrows a single operator journal.
+          Not another template — a compounding operator system with research, learning, and a decision journal.
         </p>
       </div>
       <div className="grid gap-6 md:grid-cols-2">

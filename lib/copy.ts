@@ -1,8 +1,11 @@
 export const brand = {
-  name: "ClearCall",
-  descriptor: "Decision intelligence",
+  name: "Decisions",
+  productName: "ClearCall",
+  descriptor: "Decisions function",
+  platform: "A function of the Company Brain",
   tagline: "The call you make. The outcome you learn.",
-  subline: "Your executive decision layer — structured under pressure, reviewed when reality answers.",
+  subline:
+    "Executive decision layer inside Company Brain — structured under pressure, researched before commit, reviewed when reality answers.",
 } as const;
 
 export const motivationalLines = [

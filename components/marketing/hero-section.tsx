@@ -20,7 +20,7 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           className="font-mono-data text-xs uppercase tracking-[0.3em] text-stone-500"
         >
-          {brand.descriptor}
+          {brand.platform}
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 16 }}

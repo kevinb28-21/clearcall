@@ -18,6 +18,7 @@ import {
 } from "@/lib/validations";
 import { buildReversibilityMetadata } from "@/lib/metadata";
 import { parseTags } from "@/lib/utils";
+import { brainEnabled, brainLogEvidence, brainResearch } from "@/lib/brain";
 
 const FREE_PLAN_ACTIVE_LIMIT = 10;
 const GENERIC_ERROR = "Something went wrong. Please try again.";
@@ -223,13 +224,76 @@ export async function recordOutcomeAction(decisionId: string, formData: FormData
     if (result.count === 0) {
       return { error: "Decision not found" };
     }
+    track("decision_reviewed", { decisionId, rating: parsed.data.outcomeRating });
     track("outcome_recorded", { decisionId, rating: parsed.data.outcomeRating });
+
+    const decision = await prisma.decision.findFirst({
+      where: { id: decisionId, userId: session.user.id },
+      select: { title: true, framework: true, tags: true, outcomeNotes: true },
+    });
+    await brainLogEvidence("decision_outcome", {
+      decision_id: decisionId,
+      rating: parsed.data.outcomeRating,
+      outcome_notes: parsed.data.outcomeNotes ?? null,
+      title: decision?.title ?? null,
+      framework: decision?.framework ?? null,
+      tags: decision?.tags ?? null,
+      source: "decisions",
+      user_id: session.user.id,
+    });
   } catch (error) {
     logError("recordOutcomeAction", error);
     return { error: GENERIC_ERROR };
   }
 
   redirect(`/decisions/${decisionId}?reviewed=1`);
+}
+
+/**
+ * Decisions function → Brain research layer. Enriches a decision with web
+ * research + synthesis. Returns notes for display; never mutates the decision.
+ * No-ops gracefully (returns a disabled flag) when the Brain isn't configured.
+ */
+export async function researchDecisionAction(
+  decisionId: string,
+): Promise<
+  | { enabled: false }
+  | { enabled: true; summary: string | null; results: { title: string; url: string; snippet: string }[] }
+  | { error: string }
+> {
+  const session = await auth();
+  if (!session?.user?.id) redirect("/login");
+  if (!brainEnabled()) return { enabled: false };
+
+  if (!rateLimit(`research:${session.user.id}`, 15, 60_000).ok) {
+    return { error: "Too many research requests. Please wait a minute." };
+  }
+
+  try {
+    const decision = await prisma.decision.findFirst({
+      where: { id: decisionId, userId: session.user.id },
+      select: { title: true, context: true, tags: true },
+    });
+    if (!decision) return { error: "Decision not found" };
+
+    const query = [decision.title, decision.context, decision.tags?.replace(/,/g, " ")]
+      .filter(Boolean)
+      .join(" — ")
+      .slice(0, 400);
+    const research = await brainResearch(query);
+    if (!research) return { error: "The Company Brain is not reachable right now." };
+
+    track("decision_researched", { decisionId });
+
+    return {
+      enabled: true,
+      summary: research.summary,
+      results: research.results.map((r) => ({ title: r.title, url: r.url, snippet: r.snippet })),
+    };
+  } catch (error) {
+    logError("researchDecisionAction", error);
+    return { error: GENERIC_ERROR };
+  }
 }
 
 export async function archiveDecisionAction(decisionId: string): Promise<void> {
